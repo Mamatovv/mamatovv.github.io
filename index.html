@@ -257,6 +257,25 @@
     .bib:hover{transform:rotate(-3deg)}
   }
 </style>
+
+<!-- Analytics: Amplitude (events, session replay). Open the site once with ?notrack=1 to exclude this browser, ?notrack=0 to include it again -->
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('notrack')==='1')localStorage.setItem('notrack','1');
+    if(q.get('notrack')==='0')localStorage.removeItem('notrack');
+    window.__notrack=localStorage.getItem('notrack')==='1';
+  }catch(e){window.__notrack=false}
+})();
+</script>
+<script src="https://cdn.amplitude.com/script/2f7ad53377f3a100eaf84d22345e1435.js"></script>
+<script>
+if(!window.__notrack&&window.amplitude){
+  if(window.sessionReplay)window.amplitude.add(window.sessionReplay.plugin({sampleRate:1}));
+  window.amplitude.init('2f7ad53377f3a100eaf84d22345e1435',{"fetchRemoteConfig":true,"autocapture":true});
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#agents">Skip to content</a>
@@ -693,5 +712,39 @@
   </div>
 </section>
 
+
+<script>
+/* Named events on top of autocapture: which sections were seen, CV downloads, contact clicks, CV link code */
+(function(){
+  var a=window.amplitude;
+  if(window.__notrack||!a||!a.track)return;
+  try{
+    var q=new URLSearchParams(location.search),code=q.get('r');
+    if(code){
+      var id=new a.Identify();id.set('cv_code',code);id.setOnce('first_cv_code',code);a.identify(id);
+      a.track('CV Link Opened',{cv_code:code});
+      q.delete('r');
+      history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
+    }
+  }catch(e){}
+  if('IntersectionObserver' in window){
+    var seen={},io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting&&!seen[e.target.id]){seen[e.target.id]=1;a.track('Section Viewed',{section:e.target.id});}
+      });
+    },{rootMargin:'0px 0px -40% 0px'});
+    ['agents','projects','career','hobbies','contact'].forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el);});
+  }
+  document.addEventListener('click',function(ev){
+    var l=ev.target.closest&&ev.target.closest('a[href]');if(!l)return;
+    var h=l.getAttribute('href')||'';
+    if(/\.pdf$/i.test(h))a.track('CV Downloaded',{placement:l.closest('#contact')?'contact':'hero'});
+    else if(h.indexOf('mailto:')===0)a.track('Contact Clicked',{channel:'email'});
+    else if(h.indexOf('linkedin.com')>-1)a.track('Contact Clicked',{channel:'linkedin'});
+    else if(h.indexOf('t.me/')>-1)a.track('Contact Clicked',{channel:'telegram'});
+    else if(h.indexOf('kaggle.com')>-1||h.indexOf('strava')>-1)a.track('Outbound Link Clicked',{url:h});
+  });
+})();
+</script>
 </body>
 </html>
