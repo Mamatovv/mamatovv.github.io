@@ -258,7 +258,8 @@
   }
 </style>
 
-<!-- Analytics: Amplitude (events, session replay). Open the site once with ?notrack=1 to exclude this browser, ?notrack=0 to include it again -->
+<!-- Analytics: Amplitude (events, session replay). Open the site once with ?notrack=1 to exclude this browser, ?notrack=0 to include it again.
+     The hosted script starts tracking as soon as it loads, so it is only added to the page when tracking is allowed. -->
 <script>
 (function(){
   try{
@@ -267,14 +268,19 @@
     if(q.get('notrack')==='0')localStorage.removeItem('notrack');
     window.__notrack=localStorage.getItem('notrack')==='1';
   }catch(e){window.__notrack=false}
+  if(window.__notrack)return;
+  var s=document.createElement('script');
+  s.src='https://cdn.amplitude.com/script/2f7ad53377f3a100eaf84d22345e1435.js';
+  s.async=true;
+  s.onload=function(){
+    var a=window.amplitude;if(!a)return;
+    if(window.sessionReplay)a.add(window.sessionReplay.plugin({sampleRate:1}));
+    a.init('2f7ad53377f3a100eaf84d22345e1435',{"fetchRemoteConfig":true,"autocapture":true});
+    window.__amp=a;
+    if(window.__ampReady)window.__ampReady(a);
+  };
+  document.head.appendChild(s);
 })();
-</script>
-<script src="https://cdn.amplitude.com/script/2f7ad53377f3a100eaf84d22345e1435.js"></script>
-<script>
-if(!window.__notrack&&window.amplitude){
-  if(window.sessionReplay)window.amplitude.add(window.sessionReplay.plugin({sampleRate:1}));
-  window.amplitude.init('2f7ad53377f3a100eaf84d22345e1435',{"fetchRemoteConfig":true,"autocapture":true});
-}
 </script>
 </head>
 <body>
@@ -716,8 +722,9 @@ if(!window.__notrack&&window.amplitude){
 <script>
 /* Named events on top of autocapture: which sections were seen, CV downloads, contact clicks, CV link code */
 (function(){
-  var a=window.amplitude;
-  if(window.__notrack||!a||!a.track)return;
+  if(window.__notrack)return;
+  function setup(a){
+  if(!a||!a.track)return;
   try{
     var q=new URLSearchParams(location.search),code=q.get('r');
     if(code){
@@ -744,6 +751,8 @@ if(!window.__notrack&&window.amplitude){
     else if(h.indexOf('t.me/')>-1)a.track('Contact Clicked',{channel:'telegram'});
     else if(h.indexOf('kaggle.com')>-1||h.indexOf('strava')>-1)a.track('Outbound Link Clicked',{url:h});
   });
+  }
+  if(window.__amp)setup(window.__amp);else window.__ampReady=setup;
 })();
 </script>
 </body>
