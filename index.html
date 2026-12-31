@@ -3,403 +3,695 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yerzhan Mamatov, Senior Product Manager</title>
-<meta name="description" content="Senior Product Manager in fintech. Cross-border payments, AML, investment products and product analytics.">
+<title>Yerzhan Mamatov, AI Product Manager</title>
+<meta name="description" content="Senior AI Product Manager. LLM agents, RAG, evals and AI governance for regulated businesses, 6+ years in fintech product.">
 
 <!-- Open Graph (link previews on LinkedIn / Telegram) -->
-<meta property="og:title" content="Yerzhan Mamatov, Senior Product Manager">
-<meta property="og:description" content="Fintech PM. Cross-border payments, AML, investing and product analytics.">
+<meta property="og:title" content="Yerzhan Mamatov, Senior AI Product Manager">
+<meta property="og:description" content="AI product manager. I take AI from idea to production: LLM agents, RAG, evals and the governance around them.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mamatovv.github.io/">
+<meta property="og:image" content="https://mamatovv.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mamatovv.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231257D4'/%3E%3Crect y='0' width='64' height='14' fill='%23CC2A20'/%3E%3Ctext x='32' y='50' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='800' font-size='34' fill='%23fff'%3EYM%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --bg:#0b0d12;
-    --bg-soft:#11141b;
-    --card:#141821;
-    --card-hover:#1a1f2b;
-    --line:#232936;
-    --text:#e7eaf0;
-    --muted:#9aa3b2;
-    --faint:#5b6472;
-    --accent:#5b8cff;
-    --accent-soft:rgba(91,140,255,.14);
-    --accent-2:#43e0c8;
-    --maxw:980px;
-    --radius:16px;
+    --blue:#1257D4;
+    --blue-d:#0C47B2;
+    --red:#CC2A20;
+    --ink:#10131A;
+    --mist:#EEF2F7;
+    --line:#D3DAE5;
+    --muted:#454E5F;
+    --lime:#CFF24A;
+    --cond:"Barlow Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+    --text:"Barlow","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --gut:max(16px,3vw);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{box-sizing:border-box;min-width:0}
   html{scroll-behavior:smooth}
   body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    margin:0;background:#fff;color:var(--ink);
+    font-family:var(--text);font-size:17px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;
   }
-  /* ambient glow */
-  body::before{
-    content:"";
-    position:fixed;
-    top:-25%;left:50%;
-    width:900px;height:900px;
-    transform:translateX(-50%);
-    background:radial-gradient(circle, rgba(91,140,255,.16), transparent 60%);
-    pointer-events:none;
-    z-index:0;
-  }
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  p{margin:0}
+  .wrap{width:min(1200px,calc(100% - 2 * var(--gut)));margin-inline:auto}
 
-  /* ---------- NAV ---------- */
-  nav{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:saturate(160%) blur(12px);
-    background:rgba(11,13,18,.72);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
-  .brand{font-weight:700;letter-spacing:.3px;font-size:15px}
-  .brand span{color:var(--accent)}
-  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
-  .nav-links a{transition:color .2s}
-  .nav-links a:hover{color:var(--text)}
-  @media(max-width:640px){.nav-links{display:none}}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .on-dark :focus-visible{outline-color:#fff}
 
-  /* ---------- HERO ---------- */
-  header{padding:96px 0 72px}
-  .eyebrow{
-    display:inline-block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;
-    color:var(--accent);background:var(--accent-soft);padding:6px 14px;border-radius:100px;margin-bottom:22px;
+  h1,h2,h3{font-family:var(--cond);font-weight:800;margin:0;text-transform:uppercase}
+  h2{font-size:clamp(40px,5.2vw,56px);line-height:1.02}
+  h3{line-height:1.05}
+
+  .skip{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--ink);padding:10px 14px;font-weight:600;z-index:10}
+  .skip:focus{left:16px}
+
+  /* =============== HERO =============== */
+  .hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding:22px 0 10px;position:relative;z-index:2}
+  .brand{font-family:var(--cond);font-weight:800;font-size:24px;text-transform:uppercase;text-decoration:none;line-height:1}
+  .top ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
+  .top ul a{font-family:var(--cond);font-weight:600;font-size:19px;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+  .top ul a:hover{border-bottom-color:#fff}
+
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);
+    grid-template-areas:"text bib" "copy bib";grid-template-rows:auto 1fr;
+    column-gap:clamp(24px,4vw,56px);
+    min-height:calc(min(100svh,960px) - 96px);
+    padding:32px 0 76px;
   }
-  h1{font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:760;letter-spacing:-1px;margin-bottom:18px}
-  h1 .grad{
-    background:linear-gradient(120deg,var(--accent),var(--accent-2));
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  .tagline{font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:660px;margin-bottom:14px}
-  .tag-chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 34px}
-  .tag-chips span{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:100px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-text{grid-area:text;align-self:end}
+  .hero-copy{grid-area:copy;align-self:start;padding-top:22px}
+  h1{font-size:clamp(54px,6.6vw,88px);line-height:.92}
+  .role{font-family:var(--cond);font-weight:700;font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin-top:16px;text-transform:uppercase}
+  .tagline{font-size:18px;line-height:1.55;max-width:34em;color:rgba(255,255,255,.94)}
+  .bibnote{margin-top:16px;font-size:16px;max-width:34em;color:#fff;padding-left:14px;border-left:3px solid #fff}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;
-    padding:11px 20px;border-radius:12px;border:1px solid var(--line);
-    transition:transform .15s,border-color .2s,background .2s;
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--cond);font-weight:700;font-size:20px;text-transform:uppercase;line-height:1;
+    padding:14px 22px;text-decoration:none;border:2px solid #fff;background:#fff;color:var(--ink);
   }
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .btn-primary:hover{background:#6f9bff}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn.alt{background:transparent;color:#fff}
+  .btn.alt:hover{background:#fff;color:var(--ink);border-color:#fff}
+  .cta-more{display:inline-block;margin-top:18px;font-family:var(--cond);font-weight:700;font-size:20px;text-transform:uppercase;text-underline-offset:4px;text-decoration-thickness:2px}
+  .cta-more:hover{background:#fff;color:var(--ink)}
 
-  /* ---------- SECTION ---------- */
-  section{padding:64px 0;position:relative}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:38px}
-  .sec-num{font-size:13px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
-  .sec-head h2{font-size:clamp(22px,3.4vw,30px);font-weight:720;letter-spacing:-.5px}
-  .sec-line{flex:1;height:1px;background:var(--line)}
+  .bib{grid-area:bib;margin:0;align-self:center;justify-self:end;width:100%;max-width:840px;transform:rotate(-3deg);transition:transform .5s ease}
+  .bib:hover{transform:rotate(-1.5deg)}
+  .bib svg{width:100%;height:auto;filter:drop-shadow(0 22px 24px rgba(3,22,70,.38))}
+  .bib text{font-family:var(--cond)}
 
-  .lead{font-size:18px;color:var(--muted);max-width:700px}
-  .lead strong{color:var(--text);font-weight:600}
-
-  /* ---------- EXPERIENCE TIMELINE ---------- */
-  .timeline{display:flex;flex-direction:column;gap:8px}
-  .job{
-    display:grid;grid-template-columns:170px 1fr;gap:26px;
-    padding:26px;border:1px solid var(--line);border-radius:var(--radius);
-    background:var(--card);transition:background .2s,border-color .2s,transform .2s;
+  /* pool lane marking + lane rope */
+  .lane{position:absolute;z-index:1;left:0;bottom:118px;width:82%;height:28px;background:var(--blue-d)}
+  .lane::after{content:"";position:absolute;right:0;top:50%;width:28px;height:150px;transform:translateY(-50%);background:var(--blue-d)}
+  .rope{
+    position:relative;z-index:2;height:24px;
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.38) 0,rgba(255,255,255,0) 40%,rgba(0,0,0,.22) 100%),
+      repeating-linear-gradient(90deg,transparent 0 13px,rgba(0,0,0,.18) 13px 14px),
+      repeating-linear-gradient(90deg,var(--red) 0 56px,#fff 56px 112px);
   }
-  .job:hover{background:var(--card-hover);border-color:#2c3445;transform:translateX(4px)}
-  .job .when{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
-  .job .where{font-weight:680;font-size:15px;margin-top:4px}
-  .job .role{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:8px}
-  .job ul{list-style:none;display:flex;flex-direction:column;gap:7px}
-  .job li{font-size:14.5px;color:var(--muted);padding-left:18px;position:relative}
-  .job li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.7}
-  @media(max-width:640px){.job{grid-template-columns:1fr;gap:14px}}
 
-  /* ---------- PROJECTS ---------- */
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}}
-  .proj{
-    border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--card);
-    transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden;
+  /* =============== SECTION HEADS =============== */
+  .sec{padding:clamp(64px,8vw,104px) 0}
+  .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:40px}
+  .sec-head p{font-size:17px;color:var(--muted);max-width:36em}
+
+  /* =============== AI AGENTS =============== */
+  .sheet{--cols:150px 160px minmax(0,1fr) 250px;border-top:6px solid var(--ink)}
+  .sheet-head,.row{display:grid;grid-template-columns:var(--cols);column-gap:28px;padding-inline:20px}
+  .sheet-head{background:var(--ink);color:#fff;font-family:var(--cond);font-weight:700;font-size:19px;text-transform:uppercase;padding-block:10px}
+  .row{grid-template-areas:"leg disc name split" "leg disc desc split";grid-template-rows:auto 1fr;row-gap:10px;padding-block:28px;border-bottom:1px solid var(--line)}
+  .row:nth-child(even){background:var(--mist)}
+  .leg{grid-area:leg;font-family:var(--cond);font-weight:800;font-size:22px;line-height:1.1;text-transform:uppercase}
+  .disc{grid-area:disc;font-family:var(--cond);font-weight:700;font-size:20px;line-height:1.15;color:var(--blue)}
+  .disc span{display:block;font-family:var(--text);font-weight:500;font-size:15px;color:var(--muted);margin-top:6px;line-height:1.4}
+  .row h3{grid-area:name;font-size:clamp(26px,2.4vw,32px)}
+  .desc{grid-area:desc;font-size:16.5px;color:var(--muted);max-width:66ch}
+  .split{grid-area:split;border-left:3px solid var(--blue);padding-left:16px}
+  .split b{display:block;font-family:var(--cond);font-weight:800;font-size:56px;line-height:.92;color:var(--blue);font-variant-numeric:tabular-nums}
+  .split b.word{font-size:38px;line-height:1}
+  .split i{display:block;font-style:normal;font-family:var(--cond);font-weight:700;font-size:20px;line-height:1.1;margin-top:6px;text-transform:uppercase}
+  .split p{font-size:15.5px;line-height:1.5;margin-top:10px}
+
+  /* =============== OTHER PROJECTS =============== */
+  .races{background:var(--red);color:#fff}
+  .races .sec-head p{color:#fff}
+  .rtable{--cols:200px minmax(0,1fr) 270px;border-top:6px solid #fff}
+  .rhead,.race{display:grid;grid-template-columns:var(--cols);column-gap:32px}
+  .rhead{font-family:var(--cond);font-weight:700;font-size:19px;text-transform:uppercase;padding:10px 0;border-bottom:2px solid #fff}
+  .race{grid-template-areas:"ev name fin" "ev desc fin";grid-template-rows:auto 1fr;row-gap:10px;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.55)}
+  .ev{grid-area:ev;font-family:var(--cond);font-weight:700;font-size:21px;line-height:1.15}
+  .ev span{display:block;font-family:var(--text);font-weight:500;font-size:15px;margin-top:6px}
+  .race h3{grid-area:name;font-size:clamp(26px,2.4vw,32px)}
+  .race .desc{color:#fff}
+  .race .desc a{font-weight:700;text-underline-offset:3px;text-decoration-thickness:2px;display:inline-block;margin-top:12px}
+  .race .desc a:hover{background:#fff;color:var(--red)}
+  .fin{grid-area:fin}
+  .fin b{display:block;font-family:var(--cond);font-weight:800;font-size:clamp(56px,6vw,76px);line-height:.9}
+  .fin p{font-size:15.5px;margin-top:10px}
+
+  /* =============== CAREER =============== */
+  .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:32px 64px;margin-bottom:56px}
+  .about p{font-size:18px;line-height:1.6;max-width:38em}
+  .about p + p{margin-top:16px}
+  .about strong{font-weight:700}
+  .card{margin:0;border-top:6px solid var(--ink)}
+  .card div{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .card dt{font-family:var(--cond);font-weight:700;font-size:19px;text-transform:uppercase}
+  .card dd{margin:0;font-size:16px}
+
+  .course-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+  .course{position:relative;min-width:720px;height:350px}
+  .cp{position:absolute;margin-left:-1px;border-left:2px solid var(--ink);padding:0 0 0 10px;line-height:1.15;white-space:nowrap}
+  .cp b{display:block;font-family:var(--cond);font-weight:800;font-size:20px;text-transform:uppercase}
+  .cp span{display:block;font-family:var(--cond);font-weight:600;font-size:17px;color:var(--muted)}
+  .plot{position:absolute;left:0;right:0;top:122px;bottom:40px}
+  .plot svg{position:absolute;inset:0;width:100%;height:100%}
+  .stem{position:absolute;width:2px;margin-left:-1px;background:var(--ink)}
+  .dot{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%)}
+  .dot.now{background:var(--red);border-color:var(--red);width:18px;height:18px}
+  .axis{position:absolute;left:0;right:0;bottom:0;height:40px;border-top:2px solid var(--ink)}
+  .axis span{position:absolute;top:6px;transform:translateX(-50%);font-family:var(--cond);font-weight:600;font-size:17px}
+  .axis span::before{content:"";position:absolute;left:50%;top:-8px;width:2px;height:6px;background:var(--ink)}
+  .axis .nowlbl{color:var(--red);font-weight:800}
+  .swipe{display:none;font-size:15px;color:var(--muted);margin-top:8px}
+
+  .jobs{list-style:none;margin:56px 0 0;padding:0;border-top:6px solid var(--ink)}
+  .job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
+  .when{font-family:var(--cond);font-weight:700;font-size:20px;line-height:1.2}
+  .job h3{font-size:clamp(28px,2.8vw,36px)}
+  .job .title{font-family:var(--cond);font-weight:700;font-size:21px;color:var(--blue);margin-top:4px}
+  .job ul{margin:14px 0 0;padding:0;list-style:none;max-width:70ch}
+  .job li{position:relative;padding-left:20px;font-size:16.5px;color:var(--muted)}
+  .job li + li{margin-top:8px}
+  .job li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--red)}
+
+  /* =============== HOBBIES =============== */
+  .off{background:var(--lime);padding:clamp(56px,7vw,88px) 0 0}
+  .off-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 56px;align-items:start}
+  .off ul{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+  .off li{display:grid;grid-template-columns:240px minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid rgba(16,19,26,.35)}
+  .off li b{font-family:var(--cond);font-weight:800;font-size:24px;line-height:1.15;text-transform:uppercase}
+  .off li p{font-size:16.5px}
+  .off a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+  .off a:hover{background:var(--ink);color:var(--lime)}
+
+  /* =============== CONTACT =============== */
+  .finish{background:var(--blue);color:#fff}
+  .checker{height:48px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/48px 48px}
+  .finish-in{padding:clamp(56px,7vw,96px) 0 36px}
+  .finish h2{font-size:clamp(56px,8vw,104px);line-height:.92}
+  .finish-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:end}
+  .finish .lead{font-size:19px;max-width:30em;margin-top:18px}
+  .board{list-style:none;margin:0;padding:0;border-top:3px solid #fff}
+  .board a{display:grid;grid-template-columns:130px minmax(0,1fr) auto;align-items:baseline;gap:6px 20px;padding:16px 8px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55)}
+  .board a:hover{background:#fff;color:var(--ink)}
+  .board .k{font-family:var(--cond);font-weight:700;font-size:20px;text-transform:uppercase}
+  .board .v{font-family:var(--cond);font-weight:800;font-size:clamp(26px,3.2vw,40px);line-height:1.05;overflow-wrap:anywhere}
+  .board .arr{font-family:var(--cond);font-weight:800;font-size:28px}
+  footer{margin-top:56px;font-size:15px;color:rgba(255,255,255,.88)}
+
+
+  /* hobby photos: flat strip, edge to edge */
+  .photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(40px,5vw,64px);border-top:3px solid var(--ink)}
+  .photos figure{margin:0;position:relative}
+  .photos img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+  .photos figure:nth-child(1) img{object-position:50% 35%}
+  .photos figure:nth-child(2) img{object-position:35% 50%}
+  .photos figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-family:var(--cond);font-weight:700;font-size:17px;text-transform:uppercase;padding:6px 12px}
+
+  /* =============== RESPONSIVE =============== */
+  @media (max-width:1020px){
+    .sheet{--cols:130px 140px minmax(0,1fr) 210px}
+    .rtable{--cols:170px minmax(0,1fr) 220px}
   }
-  .proj::after{
-    content:"";position:absolute;inset:0;border-radius:var(--radius);
-    background:linear-gradient(135deg,var(--accent-soft),transparent 45%);opacity:0;transition:opacity .25s;pointer-events:none;
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "bib" "copy";grid-template-rows:auto;min-height:0;padding:28px 0 72px;row-gap:28px}
+    .bib{justify-self:center;width:94%;transform:rotate(-2.5deg)}
+    .hero-copy{padding-top:0}
+    .lane{display:none}
+    .sec-head,.about,.off-grid,.finish-grid{grid-template-columns:minmax(0,1fr)}
   }
-  .proj:hover{transform:translateY(-4px);border-color:#2c3445}
-  .proj:hover::after{opacity:1}
-  .proj .ptag{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
-  .proj h3{font-size:18px;font-weight:680;margin-bottom:10px;letter-spacing:-.3px}
-  .proj p{font-size:14.5px;color:var(--muted)}
-  .proj .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px}
-  .proj .meta span{font-size:12px;color:var(--faint);border:1px solid var(--line);padding:3px 10px;border-radius:100px}
-
-  /* ---------- HOBBIES ---------- */
-  .hobbies{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  @media(max-width:760px){.hobbies{grid-template-columns:1fr}}
-  .hobby{
-    border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:28px;
-    transition:transform .2s,border-color .2s,background .2s;
+  @media (max-width:820px){
+    .sheet-head,.rhead{display:none}
+    .row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"leg disc" "name name" "split split" "desc desc";column-gap:14px;padding:24px 16px;align-items:baseline}
+    .leg{font-size:19px}
+    .disc{font-size:18px}
+    .disc span{margin-top:2px}
+    .split{border-left:0;border-top:3px solid var(--blue);padding:12px 0 0}
+    .race{grid-template-columns:minmax(0,1fr);grid-template-areas:"ev" "name" "fin" "desc"}
+    .fin{border-top:2px solid #fff;padding-top:12px}
+    .job{grid-template-columns:minmax(0,1fr)}
+    .off li{grid-template-columns:minmax(0,1fr)}
+    .swipe{display:block}
+    .photos{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory}
+    .photos figure{scroll-snap-align:start}
   }
-  .hobby:hover{transform:translateY(-4px);border-color:#2c3445;background:var(--card-hover)}
-  .hobby .icon{font-size:30px;margin-bottom:14px;line-height:1}
-  .hobby h3{font-size:18px;font-weight:680;margin-bottom:8px}
-  .hobby p{font-size:14.5px;color:var(--muted)}
-
-  /* ---------- CONTACT ---------- */
-  .contact-card{
-    border:1px solid var(--line);border-radius:24px;padding:48px;text-align:center;
-    background:linear-gradient(160deg,var(--card),var(--bg-soft));
+  @media (max-width:520px){
+    .top ul{gap:4px 18px}
+    .top ul a{font-size:18px}
+    .card div{grid-template-columns:minmax(0,1fr);gap:2px}
+    .board a{grid-template-columns:minmax(0,1fr) auto;padding:14px 4px}
+    .board .k{grid-column:1/-1}
   }
-  .contact-card h2{font-size:clamp(24px,4vw,34px);font-weight:740;letter-spacing:-.6px;margin-bottom:12px}
-  .contact-card p{color:var(--muted);max-width:500px;margin:0 auto 28px}
-  .socials{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-
-  footer{padding:40px 0 60px;text-align:center;color:var(--faint);font-size:13px}
-  footer a{color:var(--muted)}
-
-  /* reveal on scroll */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .bib{transition:none}
+    .bib:hover{transform:rotate(-3deg)}
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#agents">Skip to content</a>
 
-<nav>
-  <div class="nav-inner">
-    <div class="brand">ymamatov<span>.</span></div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#work">Work</a>
-      <a href="#life">Life</a>
-      <a href="#contact">Contact</a>
+<!-- ================= HERO: the bib ================= -->
+<header class="hero on-dark">
+  <nav class="top wrap" aria-label="Main">
+    <a class="brand" href="#">Yerzhan Mamatov</a>
+    <ul>
+      <li><a href="#agents">AI agents</a></li>
+      <li><a href="#projects">Other projects</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#hobbies">Hobbies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-grid wrap">
+    <div class="hero-text">
+      <h1>Yerzhan<br>Mamatov</h1>
+      <p class="role">AI Product Manager</p>
+    </div>
+
+    <figure class="bib">
+      <svg viewBox="0 0 680 560" role="img" aria-label="A race-bib style badge: 300+ AI use cases assessed and 08 AI agents built, Yerzhan Mamatov, AI Product Manager, LLM agents, RAG and evals">
+        <defs>
+          <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".55" stop-color="#fbfbfc"/>
+            <stop offset="1" stop-color="#eceef2"/>
+          </linearGradient>
+          <linearGradient id="clasp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7f8fa"/>
+            <stop offset=".45" stop-color="#c3c9d1"/>
+            <stop offset=".6" stop-color="#8a929c"/>
+            <stop offset="1" stop-color="#dfe3e8"/>
+          </linearGradient>
+          <mask id="notch"><rect width="680" height="560" fill="#fff"/><circle cx="24" cy="458" r="10" fill="#000"/><circle cx="656" cy="458" r="10" fill="#000"/></mask>
+          <clipPath id="sheet"><rect x="24" y="24" width="632" height="508" rx="12"/></clipPath>
+          <filter id="pinshadow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter>
+
+          <!-- one safety pin, drawn lying flat, pointing right -->
+          <g id="pin">
+            <g transform="translate(2.5 4)" filter="url(#pinshadow)" fill="none" stroke="rgba(0,0,0,.32)" stroke-width="3.4" stroke-linecap="round">
+              <circle cx="14" cy="20" r="9"/>
+              <path d="M18 11.5 L100 14 M18 28.5 L38 27.4 M80 25.2 L104 24"/>
+              <path d="M96 9 L110 9 C118 9 120 13 120 20 C120 27 118 31 110 31 L96 31 Z" fill="rgba(0,0,0,.3)" stroke="none"/>
+            </g>
+            <!-- wire under the paper between the two holes -->
+            <path d="M38 27.4 L80 25.2" stroke="rgba(0,0,0,.08)" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="38" cy="27.4" rx="2.8" ry="1.9" fill="#4d535b"/>
+            <ellipse cx="80" cy="25.2" rx="2.8" ry="1.9" fill="#4d535b"/>
+            <g fill="none" stroke-linecap="round">
+              <g stroke="#858d97" stroke-width="3.4">
+                <circle cx="14" cy="20" r="9"/>
+                <circle cx="14" cy="20" r="4.4" stroke-width="2.4"/>
+                <path d="M18 11.5 L100 14 M18 28.5 L38 27.4 M80 25.2 L104 24"/>
+              </g>
+              <g stroke="#f6f8fa" stroke-width="1.1" transform="translate(0 -.8)">
+                <path d="M7 16 A9 9 0 0 1 16 11.2"/>
+                <path d="M20 11.5 L99 13.9 M20 28.4 L37 27.5 M82 25.1 L103 24"/>
+              </g>
+            </g>
+            <path d="M96 9 L110 9 C118 9 120 13 120 20 C120 27 118 31 110 31 L96 31 Z" fill="url(#clasp)" stroke="#6c737c" stroke-width="1.2"/>
+            <path d="M99.5 12 L99.5 28" stroke="#ffffff" stroke-width="1" opacity=".8"/>
+            <path d="M104 14 C112 14 114 17 114 20" stroke="#ffffff" stroke-width="1.2" fill="none" opacity=".7"/>
+          </g>
+        </defs>
+
+        <!-- paper -->
+        <g mask="url(#notch)">
+        <rect x="24" y="24" width="632" height="508" rx="12" fill="url(#paper)"/>
+        <g clip-path="url(#sheet)">
+          <!-- category band -->
+          <rect x="24" y="24" width="632" height="78" fill="#CC2A20"/>
+          <text x="340" y="78" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">AI PRODUCT MANAGER</text>
+          <!-- sponsor strip -->
+          <rect x="24" y="404" width="632" height="44" fill="#1257D4"/>
+          <text x="340" y="435" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">LLM AGENTS · RAG · EVALS</text>
+          <!-- soft crease -->
+          <path d="M24 292 C200 276 420 286 656 314" stroke="rgba(16,19,26,.05)" stroke-width="3" fill="none"/>
+          <path d="M24 295 C200 279 420 289 656 317" stroke="rgba(255,255,255,.9)" stroke-width="1.5" fill="none"/>
+        </g>
+
+        <!-- number and name -->
+        <rect x="313" y="116" width="54" height="6" fill="#CC2A20"/>
+        <text x="340" y="154" text-anchor="middle" font-size="30" font-weight="700" fill="#10131A" letter-spacing="1">AI USE CASES ASSESSED</text>
+        <text x="340" y="340" text-anchor="middle" font-size="234" font-weight="800" fill="#10131A" letter-spacing="-4">300+</text>
+        <text x="340" y="390" text-anchor="middle" font-size="50" font-weight="800" fill="#10131A" letter-spacing="1">YERZHAN MAMATOV</text>
+
+        <!-- tear-off timing chip -->
+        <line x1="34" y1="458" x2="646" y2="458" stroke="#8b929c" stroke-width="2" stroke-dasharray="6 6"/>
+        <g fill="#10131A"><rect x="56" y="472" width="6" height="44"/><rect x="67" y="472" width="6" height="44"/><rect x="75" y="472" width="3" height="44"/><rect x="81" y="472" width="2" height="44"/><rect x="85" y="472" width="2" height="44"/><rect x="92" y="472" width="3" height="44"/><rect x="98" y="472" width="3" height="44"/><rect x="103" y="472" width="3" height="44"/><rect x="110" y="472" width="6" height="44"/><rect x="119" y="472" width="5" height="44"/><rect x="128" y="472" width="4" height="44"/><rect x="137" y="472" width="5" height="44"/><rect x="144" y="472" width="2" height="44"/><rect x="151" y="472" width="4" height="44"/><rect x="158" y="472" width="5" height="44"/><rect x="168" y="472" width="5" height="44"/><rect x="175" y="472" width="6" height="44"/><rect x="185" y="472" width="3" height="44"/><rect x="190" y="472" width="3" height="44"/><rect x="197" y="472" width="6" height="44"/><rect x="206" y="472" width="3" height="44"/><rect x="211" y="472" width="6" height="44"/><rect x="220" y="472" width="5" height="44"/><rect x="228" y="472" width="2" height="44"/><rect x="232" y="472" width="4" height="44"/><rect x="239" y="472" width="6" height="44"/><rect x="248" y="472" width="3" height="44"/></g>
+        <text x="566" y="505" text-anchor="end" font-size="27" font-weight="700" fill="#10131A">AI AGENTS BUILT</text>
+        <text x="626" y="512" text-anchor="end" font-size="46" font-weight="800" fill="#CC2A20">08</text>
+        </g>
+
+        <!-- four safety pins -->
+        <use href="#pin" transform="translate(30 40) rotate(7)"/>
+        <use href="#pin" transform="translate(650 40) scale(-1 1) rotate(7)"/>
+        <use href="#pin" transform="translate(30 418) rotate(-5)"/>
+        <use href="#pin" transform="translate(650 414) scale(-1 1) rotate(-3)"/>
+      </svg>
+    </figure>
+
+    <div class="hero-copy">
+      <p class="tagline">I turn messy business processes into LLM agents people actually use. I build them hands-on, from the first prototype to the evals, and I decide which AI ideas are worth building at all. All of it inside a regulated industry where every answer has to be right.</p>
+      <p class="bibnote">300+ AI use cases assessed for a large bank. 08 AI agents built hands-on, each described below with its results.</p>
+      <div class="cta">
+        <a class="btn" href="#agents">See the AI agents</a>
+        <a class="btn alt" href="assets/Yerzhan-Mamatov-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+      <a class="cta-more" href="#contact">Or get in touch &rarr;</a>
     </div>
   </div>
-</nav>
 
-<!-- ================= HERO ================= -->
-<header>
-  <div class="wrap">
-    <span class="eyebrow">Senior Product Manager · Growth &amp; Data</span>
-    <h1>Yerzhan Mamatov.<br><span class="grad">Fintech, payments, data.</span></h1>
-    <p class="tagline">Senior product manager with 5+ years in fintech, banking and e-commerce. I work on cross-border payments, AML and the analytics that tell you whether a product is actually working.</p>
-    <div class="tag-chips">
-      <span>Fintech</span><span>Digital Banking</span><span>Payments</span><span>AI</span><span>Foodtech</span>
-    </div>
-    <div class="cta">
-      <a class="btn btn-primary" href="assets/Yerzhan-Mamatov-CV.pdf" target="_blank">Download CV</a>
-      <a class="btn btn-ghost" href="#work">See my work</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
-    </div>
-  </div>
+  <div class="rope" aria-hidden="true"></div>
 </header>
 
-<!-- ================= ABOUT ================= -->
-<section id="about">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">01</span><h2>About</h2><div class="sec-line"></div></div>
-    <p class="lead">
-      I started in business analysis and moved into product. Most of my work sits in fintech: cross-border P2P
-      transfers at <strong>Octobank</strong>, an investment product for trading global stocks, and the AML systems
-      that keep all of it compliant. Before that I built <strong>Choco's</strong> product analytics from scratch and
-      ran delivery on food and e-commerce products. I'm comfortable in the data myself. I write SQL, set up event
-      tracking in Amplitude and dig into the funnels instead of waiting for someone to send me a report.
-    </p>
+<main>
+
+<!-- ================= AI AGENTS ================= -->
+<section class="sec" id="agents">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>AI agents I've built</h2>
+      <p>Designed and built hands-on for lending, compliance, payments, trade finance and marketing teams at a large bank. Described at a high level: the data and the details stay inside.</p>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-head" aria-hidden="true"><span>Business area</span><span>Technology</span><span>Agent</span><span>Result</span></div>
+
+      <article class="row">
+        <div class="leg">SME lending</div>
+        <div class="disc">Document AI<span>Extraction, evals</span></div>
+        <h3>Credit analysis agent</h3>
+        <p class="desc">Credit analysts spent 3 to 7 hours per SME loan application rebuilding the borrower's finances from credit bureau reports, bank statements and loan contracts. The agent reads the whole pack (100-page statements with 2,000+ operations, bureau reports with hundreds of tables, contracts up to 200k characters) and fills the bank's analyst worksheets, with a quote from the source behind every contract field. Analysts then ask it follow-up questions that it answers only from those figures.</p>
+        <div class="split">
+          <b>43</b><i>test scenarios</i>
+          <p>Statement totals match to the last tiyn across 43 test scenarios, prompt-injection attempts included. In use by credit analysts since November.</p>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="leg">SME banking</div>
+        <div class="disc">RAG<span>Knowledge base, retrieval</span></div>
+        <h3>Product knowledge assistant</h3>
+        <p class="desc">Answers to product questions were scattered across hundreds of wiki pages and attachments. The assistant answers them in plain language from the bank's own product documentation. Before indexing I cleaned the corpus of personal data and rebuilt it so that retrieval finds the right page instead of a similar one.</p>
+        <div class="split">
+          <b>200+</b><i>product pages indexed</i>
+          <p>Built from 200+ product pages and 2,000+ attachments. Live since September.</p>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="leg">Compliance</div>
+        <div class="disc">Legal AI<span>LLM-as-judge, evals</span></div>
+        <h3>Citation checker for regulator replies</h3>
+        <p class="desc">The bank answers about 200 regulator requests a month, and every legal reference in a reply has to be right. The agent takes a draft reply in Word, checks each citation against the live official legal database and flags the ones that are wrong, outdated or point to the wrong article, with the current wording and a suggested fix.</p>
+        <div class="split">
+          <b>25/28</b><i>eval cases passed</i>
+          <p>Passes 25 of 28 cases on an LLM-judged eval set. On a real letter it repeated all of the reviewer's findings and caught one more the reviewer had missed. The compliance team runs it on real replies.</p>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="leg">Payments operations</div>
+        <div class="disc">Automation<span>Reconciliation, back-testing</span></div>
+        <h3>Aggregator reconciliation agent</h3>
+        <p class="desc">Two people spent 2.5 to 4.5 hours a day matching payment aggregators' registries against the bank's core-system postings by hand. The agent matches them line by line, explains every difference (carried over to the next day, missing payment, reversal) and returns the result in the format the team already worked in.</p>
+        <div class="split">
+          <b>143</b><i>days back-tested</i>
+          <p>Back-tested on 143 days of the team's manual work: balanced on every day, 308 of 310 manual marks matched, a month of 119k operations processed in 12 seconds. Covers three aggregators and is run by the operations team on its own files.</p>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="leg">Trade finance</div>
+        <div class="disc">Document AI<span>OCR, extraction, guardrails</span></div>
+        <h3>Import and export payment checker</h3>
+        <p class="desc">Before a foreign-trade transfer goes out, staff compare the client's payment order with the invoice or contract behind it. The agent pulls the key fields out of the document, scans included, and checks them against the order. When OCR turned out to misread account numbers, I added format checks that catch every misread account instead of trusting the model.</p>
+        <div class="split">
+          <b>14/14</b><i>documents correct</i>
+          <p>14 of 14 test documents correct on all six fields, every mismatch with the order caught. Designed for a flow of 25,000+ transfers a month and tested hands-on by the trade finance team.</p>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="leg">Marketing</div>
+        <div class="disc">LLM evaluation<span>LLM scoring, model selection, rubrics</span></div>
+        <h3>Business plan scoring for a grant programme</h3>
+        <p class="desc">A grant programme for women entrepreneurs gets over a thousand business plans a year, which took a week of manual reading. I designed a two-stage pipeline: a quick pass ranks every plan on six anchored criteria, then the shortlist gets a full read that also checks whether the numbers add up. Before picking the model I compared candidates side by side against human scores.</p>
+        <div class="split">
+          <b>1,006</b><i>plans ranked</i>
+          <p>Ranked 1,006 plans for the 2026 round and delivered the shortlist to the programme team. Found material inconsistencies in the numbers of 66 of the 120 plans read in full.</p>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="leg">Customer marketing</div>
+        <div class="disc">Generative AI<span>Grounded generation, guardrails</span></div>
+        <h3>Campaign copy agent</h3>
+        <p class="desc">Cross-sell campaigns need a steady stream of push notifications and in-app stories, and every line has to match the product's real terms. The agent drafts the copy from the product terms it is given, marks anything it is not sure about instead of guessing and takes edits like "shorter" or "drop this line" in the same conversation.</p>
+        <div class="split">
+          <b class="word">Grounded</b><i>copy from the product terms only</i>
+          <p>Writes only from the terms it is given: no invented rates or conditions.</p>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="leg">AI governance</div>
+        <div class="disc">Privacy<span>PII, offline</span></div>
+        <h3>PII anonymizer for external AI</h3>
+        <p class="desc">People want to use public AI tools, but client data can't leave the bank. I built a tool that runs fully offline, swaps personal data for tokens before the text goes anywhere and puts the real values back from a local key when the answer returns.</p>
+        <div class="split">
+          <b class="word">Offline</b><i>personal data swapped for tokens</i>
+          <p>Evaluated on synthetic and hand-labelled data.</p>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- ================= EXPERIENCE ================= -->
-<section id="experience">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Experience</h2><div class="sec-line"></div></div>
-    <div class="timeline">
+<!-- ================= OTHER PROJECTS ================= -->
+<section class="sec races on-dark" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Other projects</h2>
+      <p>Research and side projects. I build my own AI projects to stay hands-on, together with AI coding agents. It is the fastest way I know to learn what these models can and can't do before I promise anything to a business.</p>
+    </div>
 
-      <div class="job">
-        <div>
-          <div class="when">Dec 2024 - Jan 2026</div>
-          <div class="where">Octobank</div>
+    <div class="rtable">
+      <div class="rhead" aria-hidden="true"><span>Organizer</span><span>Project</span><span>Result</span></div>
+
+      <article class="race">
+        <div class="ev">Google &times; Kaggle<span>Research paper</span></div>
+        <h3>Silent Tools: auditing an AI agent's code-graph tools</h3>
+        <div class="desc">
+          <p>The Gemma 4 competition gave every team code-graph tools meant to help an agent find where to fix a bug. I audited them against the reference fixes of 129 real tasks and showed they quietly fail: the graphs miss every async and nested function, documented calls come back empty and across 208 agent sessions the model never chose to use them.</p>
+          <a href="https://www.kaggle.com/code/erjean/silent-tools-graph-audit" target="_blank" rel="noopener">Reproducibility notebook &rarr;</a>
         </div>
+        <div class="fin">
+          <b>114</b>
+          <p>Comes with a notebook that recomputes all 114 numbers in the paper from scratch.</p>
+        </div>
+      </article>
+
+      <article class="race">
+        <div class="ev">Google &times; Kaggle<span>AI agents</span></div>
+        <h3>Offline coding agent on Gemma 4</h3>
+        <div class="desc">
+          <p>An agent on an open 31B model that fixes real GitHub issues with no internet and about 40 tool calls per issue. The hard part was telling signal from noise: identical runs scored differently, so I set up a held-out task set and strict rules for what goes to the leaderboard, instead of chasing lucky scores.</p>
+        </div>
+        <div class="fin">
+          <b>31B</b>
+          <p>Runs on an open 31B model with no internet access, about 40 tool calls per issue.</p>
+        </div>
+      </article>
+
+      <article class="race">
+        <div class="ev">Wunder Fund<span>Machine learning</span></div>
+        <h3>Price-move prediction from the order book</h3>
+        <div class="desc">
+          <p>A challenge from a high-frequency trading fund: predict short-term price moves from limit order book data, with inference capped at a single CPU core. We ended with an ensemble of GRU and transformer models running on a custom C inference core, about 15 microseconds per row, so the whole ensemble fit the time limit.</p>
+        </div>
+        <div class="fin">
+          <b>Top 18%</b>
+          <p>99 submissions, finished in the top 18% of 1,445 teams.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAREER ================= -->
+<section class="sec" id="career">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Career trajectory</h2>
+      <p>From the first product role to now, with every employer marked on the timeline.</p>
+    </div>
+
+    <div class="about">
+      <div>
+        <p>I'm an <strong>AI product manager</strong>. My job is to find the process worth automating, design and build the agent, prove on real documents that it works and take it through risk and compliance into daily use. Right now that means banking: credit analysis, regulatory compliance, payments operations and trade finance.</p>
+        <p>I started as a developer, then spent five years building fintech and e-commerce products: cross-border transfers, a super app and analytics from scratch. That background is why I care about <strong>evals, edge cases and unit economics</strong> as much as about the demo.</p>
+      </div>
+      <dl class="card">
+        <div><dt>Role</dt><dd>AI product manager</dd></div>
+        <div><dt>Focus areas</dt><dd>LLM agents, RAG, evals and AI governance</dd></div>
+        <div><dt>In product</dt><dd>6+ years: fintech, payments and e-commerce</dd></div>
+        <div><dt>Background</dt><dd>Software developer</dd></div>
+      </dl>
+    </div>
+
+    <div class="course-wrap" role="region" aria-label="Career timeline chart: Choco Holding from October 2020, EPAM Systems from November 2022, Octobank from December 2024, Bank CenterCredit from December 2025 to now" tabindex="0">
+      <div class="course">
+        <div class="cp" style="left:3.62%;top:0"><b>Choco Holding</b><span>Oct 2020</span></div>
+        <div class="cp" style="left:33.77%;top:62px"><b>EPAM Systems</b><span>Nov 2022</span></div>
+        <div class="cp" style="left:64.06%;top:0"><b>Octobank</b><span>Dec 2024</span></div>
+        <div class="cp" style="left:78.55%;top:62px"><b>Bank CenterCredit</b><span>Dec 2025</span></div>
+
+        <div class="plot">
+          <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#E3E8EF" d="M0.0,200 L0.0,159.2 L5.0,156.8 L10.0,156.4 L15.0,158.1 L20.0,161.1 L25.0,164.2 L30.0,166.2 L35.0,166.4 L36.2,166.1 L36.2,200 Z"/>
+            <path fill="#BCD1F6" d="M36.2,200 L36.2,166.1 L40.0,164.8 L45.0,162.5 L50.0,160.4 L55.0,159.5 L60.0,159.9 L65.0,161.1 L70.0,162.1 L75.0,162.0 L80.0,160.8 L85.0,158.9 L90.0,157.4 L95.0,157.3 L100.0,159.3 L105.0,163.1 L110.0,167.6 L115.0,171.5 L120.0,173.8 L125.0,173.9 L130.0,172.4 L135.0,170.1 L140.0,168.1 L145.0,166.9 L150.0,166.3 L155.0,165.6 L160.0,163.8 L165.0,160.3 L170.0,155.5 L175.0,150.1 L180.0,145.5 L185.0,142.8 L190.0,142.3 L195.0,143.6 L200.0,145.5 L205.0,146.8 L210.0,146.7 L215.0,145.2 L220.0,142.9 L225.0,140.9 L230.0,139.9 L235.0,140.1 L240.0,141.0 L245.0,141.5 L250.0,140.7 L255.0,138.4 L260.0,135.0 L265.0,131.8 L270.0,129.8 L275.0,130.1 L280.0,132.5 L285.0,136.3 L290.0,140.3 L295.0,143.4 L300.0,144.9 L305.0,145.2 L310.0,145.0 L314.5,145.3 L314.5,200 Z"/>
+            <path fill="#E3E8EF" d="M314.5,200 L314.5,145.3 L315.0,145.3 L320.0,146.5 L325.0,148.3 L330.0,149.8 L335.0,150.0 L337.7,149.2 L337.7,200 Z"/>
+            <path fill="#8FB1EE" d="M337.7,200 L337.7,149.2 L340.0,148.1 L345.0,144.1 L350.0,138.8 L355.0,133.7 L360.0,129.8 L365.0,127.9 L370.0,127.7 L375.0,128.4 L380.0,128.7 L385.0,127.9 L390.0,126.0 L395.0,123.5 L400.0,121.4 L405.0,120.4 L410.0,120.8 L415.0,121.8 L420.0,122.5 L425.0,121.8 L430.0,119.2 L435.0,115.0 L440.0,110.2 L445.0,106.3 L450.0,104.2 L455.0,104.3 L460.0,106.0 L465.0,108.2 L470.0,110.0 L475.0,110.9 L480.0,111.0 L485.0,111.3 L490.0,112.4 L495.0,115.0 L500.0,118.7 L505.0,122.6 L510.0,125.4 L515.0,126.1 L520.0,124.4 L525.0,120.9 L530.0,116.9 L535.0,113.5 L540.0,111.5 L545.0,110.8 L550.0,110.9 L555.0,110.6 L560.0,109.3 L565.0,106.9 L570.0,103.9 L575.0,101.5 L580.0,100.4 L585.0,100.9 L590.0,102.5 L595.0,104.1 L600.0,104.2 L605.0,102.4 L610.0,98.5 L615.0,93.5 L620.0,88.7 L625.0,85.1 L630.0,83.2 L635.0,82.6 L640.0,82.5 L640.6,82.5 L640.6,200 Z"/>
+            <path fill="#5C8DE6" d="M640.6,200 L640.6,82.5 L645.0,82.0 L650.0,80.7 L655.0,78.8 L660.0,77.3 L665.0,77.1 L670.0,79.0 L675.0,82.7 L680.0,87.4 L685.0,91.7 L690.0,94.5 L695.0,95.1 L700.0,93.8 L705.0,91.7 L710.0,89.8 L715.0,88.9 L720.0,89.0 L725.0,89.5 L730.0,89.5 L735.0,88.2 L740.0,85.6 L745.0,82.3 L750.0,79.4 L755.0,78.0 L760.0,78.4 L765.0,80.4 L770.0,82.8 L775.0,84.2 L780.0,83.9 L785.0,81.5 L785.5,81.1 L785.5,200 Z"/>
+            <path fill="#1257D4" d="M785.5,200 L785.5,81.1 L790.0,77.6 L795.0,73.5 L800.0,70.0 L805.0,67.6 L810.0,66.1 L815.0,64.7 L820.0,62.5 L825.0,59.1 L830.0,54.8 L835.0,50.5 L840.0,47.6 L845.0,46.9 L850.0,48.6 L855.0,52.0 L860.0,55.8 L865.0,58.8 L870.0,60.2 L875.0,60.2 L880.0,59.4 L885.0,58.9 L890.0,59.3 L895.0,60.7 L900.0,62.4 L905.0,63.4 L910.0,62.8 L915.0,60.5 L920.0,57.1 L925.0,53.8 L930.0,51.8 L934.8,51.8 L934.8,200 Z"/>
+            <path fill="#EEF2F7" d="M934.8,200 L934.8,51.8 L935.0,51.8 L940.0,53.7 L945.0,56.4 L950.0,58.8 L955.0,59.8 L960.0,59.0 L965.0,57.0 L970.0,54.5 L975.0,52.5 L980.0,51.5 L985.0,51.0 L990.0,50.3 L995.0,48.2 L1000.0,44.4 L1000.0,200 Z"/>
+            <path fill="none" stroke="#10131A" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="M0,159.2 L5,156.8 L10,156.4 L15,158.1 L20,161.1 L25,164.2 L30,166.2 L35,166.4 L40,164.8 L45,162.5 L50,160.4 L55,159.5 L60,159.9 L65,161.1 L70,162.1 L75,162.0 L80,160.8 L85,158.9 L90,157.4 L95,157.3 L100,159.3 L105,163.1 L110,167.6 L115,171.5 L120,173.8 L125,173.9 L130,172.4 L135,170.1 L140,168.1 L145,166.9 L150,166.3 L155,165.6 L160,163.8 L165,160.3 L170,155.5 L175,150.1 L180,145.5 L185,142.8 L190,142.3 L195,143.6 L200,145.5 L205,146.8 L210,146.7 L215,145.2 L220,142.9 L225,140.9 L230,139.9 L235,140.1 L240,141.0 L245,141.5 L250,140.7 L255,138.4 L260,135.0 L265,131.8 L270,129.8 L275,130.1 L280,132.5 L285,136.3 L290,140.3 L295,143.4 L300,144.9 L305,145.2 L310,145.0 L315,145.3 L320,146.5 L325,148.3 L330,149.8 L335,150.0 L340,148.1 L345,144.1 L350,138.8 L355,133.7 L360,129.8 L365,127.9 L370,127.7 L375,128.4 L380,128.7 L385,127.9 L390,126.0 L395,123.5 L400,121.4 L405,120.4 L410,120.8 L415,121.8 L420,122.5 L425,121.8 L430,119.2 L435,115.0 L440,110.2 L445,106.3 L450,104.2 L455,104.3 L460,106.0 L465,108.2 L470,110.0 L475,110.9 L480,111.0 L485,111.3 L490,112.4 L495,115.0 L500,118.7 L505,122.6 L510,125.4 L515,126.1 L520,124.4 L525,120.9 L530,116.9 L535,113.5 L540,111.5 L545,110.8 L550,110.9 L555,110.6 L560,109.3 L565,106.9 L570,103.9 L575,101.5 L580,100.4 L585,100.9 L590,102.5 L595,104.1 L600,104.2 L605,102.4 L610,98.5 L615,93.5 L620,88.7 L625,85.1 L630,83.2 L635,82.6 L640,82.5 L645,82.0 L650,80.7 L655,78.8 L660,77.3 L665,77.1 L670,79.0 L675,82.7 L680,87.4 L685,91.7 L690,94.5 L695,95.1 L700,93.8 L705,91.7 L710,89.8 L715,88.9 L720,89.0 L725,89.5 L730,89.5 L735,88.2 L740,85.6 L745,82.3 L750,79.4 L755,78.0 L760,78.4 L765,80.4 L770,82.8 L775,84.2 L780,83.9 L785,81.5 L790,77.6 L795,73.5 L800,70.0 L805,67.6 L810,66.1 L815,64.7 L820,62.5 L825,59.1 L830,54.8 L835,50.5 L840,47.6 L845,46.9 L850,48.6 L855,52.0 L860,55.8 L865,58.8 L870,60.2 L875,60.2 L880,59.4 L885,58.9 L890,59.3 L895,60.7 L900,62.4 L905,63.4 L910,62.8 L915,60.5 L920,57.1 L925,53.8 L930,51.8 L935,51.8"/>
+          </svg>
+          <i class="stem" style="left:3.62%;top:-74px;height:calc(83.06% + 74px)"></i>
+          <i class="stem" style="left:33.77%;top:-12px;height:calc(74.61% + 12px)"></i>
+          <i class="stem" style="left:64.06%;top:-74px;height:calc(41.23% + 74px)"></i>
+          <i class="stem" style="left:78.55%;top:-12px;height:calc(40.56% + 12px)"></i>
+          <i class="dot" style="left:3.62%;top:83.06%"></i>
+          <i class="dot" style="left:33.77%;top:74.61%"></i>
+          <i class="dot" style="left:64.06%;top:41.23%"></i>
+          <i class="dot" style="left:78.55%;top:40.56%"></i>
+          <i class="dot now" style="left:93.48%;top:25.9%"></i>
+        </div>
+
+        <div class="axis">
+          <span style="left:7.25%">2021</span>
+          <span style="left:21.74%">2022</span>
+          <span style="left:36.23%">2023</span>
+          <span style="left:50.72%">2024</span>
+          <span style="left:65.22%">2025</span>
+          <span style="left:79.71%">2026</span>
+          <span class="nowlbl" style="left:93.48%">Now</span>
+        </div>
+      </div>
+    </div>
+    <p class="swipe">Swipe sideways to see the whole chart.</p>
+
+    <ol class="jobs" reversed>
+      <li class="job">
+        <div class="when">Dec 2025 to present</div>
         <div>
-          <div class="role">Senior Product Manager</div>
+          <h3>Bank CenterCredit</h3>
+          <p class="title">Senior AI Product Manager</p>
           <ul>
-            <li>Launched P2P cross-border transfers with partner banks across Central Asia, both inbound and outbound.</li>
-            <li>Shipped an investment product for trading global stocks from a single multi-currency account.</li>
+            <li>Shipped a RAG knowledge assistant to production for SME managers, built from 200+ product pages and 2,000+ attachments.</li>
+            <li>Prioritized the bank's AI pipeline: audited the AI scoring of 200 processes, re-scored the full registry of 300+ and shortlisted 41 groups for pilots.</li>
+            <li>Run intake and triage of AI ideas from business units, with a requirements template and a checklist that decides whether an idea fits the bank's on-prem LLM platform.</li>
+            <li>Drive the bank-wide rollout of self-service GenAI agents, including a cleanup of 47 dormant agents with their owners.</li>
+            <li>Wrote the compliance checklist for owners of AI systems under Kazakhstan's new AI law.</li>
+            <li>Earlier in the bank: the rollout decision for an ML fraud engine and the cost model behind 3DS risk-based authentication.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">Dec 2024 to Dec 2025</div>
+        <div>
+          <h3>Octobank</h3>
+          <p class="title">Senior Product Manager</p>
+          <ul>
+            <li>Launched P2P cross-border transfers from zero with partner banks in 3+ Central Asian markets, inbound and outbound.</li>
+            <li>Built and closed the bank partnerships behind it, opening new commission revenue.</li>
             <li>Reworked the money movement and netting scheme, which brought transaction costs down.</li>
             <li>Upgraded the internal AML system with current sanctions data and better detection logic.</li>
           </ul>
         </div>
-      </div>
-
-      <div class="job">
+      </li>
+      <li class="job">
+        <div class="when">Nov 2022 to Dec 2024</div>
         <div>
-          <div class="when">Nov 2022 - Dec 2024</div>
-          <div class="where">EPAM Systems</div>
-        </div>
-        <div>
-          <div class="role">Product Manager / Senior Business Analyst</div>
+          <h3>EPAM Systems</h3>
+          <p class="title">Product Manager / Senior Business Analyst</p>
           <ul>
             <li>Worked across MedTech, FMCG and e-commerce for clients like Bacardi, Reckitt and Alexion.</li>
             <li>Ran an NLP proof of concept that found rare-disease patients in unstructured medical data.</li>
             <li>Owned requirements, backlog and Scrum ceremonies across PIM, DAM and data platform projects.</li>
           </ul>
         </div>
-      </div>
-
-      <div class="job">
+      </li>
+      <li class="job">
+        <div class="when">Oct 2020 to Sep 2022</div>
         <div>
-          <div class="when">Mar 2022 - Nov 2022</div>
-          <div class="where">Kwaaka</div>
-        </div>
-        <div>
-          <div class="role">Product Manager</div>
+          <h3>Choco Holding</h3>
+          <p class="title">Product Manager / Business Analyst</p>
           <ul>
-            <li>Owned a service that plugs food delivery apps (Glovo, Wolt, Bolt) straight into restaurant POS systems.</li>
-            <li>Set up Scrum from scratch and tracked delivery with burndown charts.</li>
-            <li>Built conversion funnels in Amplitude, wrote SQL and ran A/B tests.</li>
+            <li>Built and launched Kazakhstan's largest super app on iOS and Android, from discovery to release.</li>
+            <li>Set up product analytics in Amplitude from zero: events, funnels and the dashboards behind product calls.</li>
+            <li>Set up Scrum from the ground up and cut feature delivery time by 30%.</li>
           </ul>
         </div>
-      </div>
-
-      <div class="job">
-        <div>
-          <div class="when">Oct 2020 - Jun 2022</div>
-          <div class="where">Choco Holding</div>
-        </div>
-        <div>
-          <div class="role">Product Manager / Business Analyst</div>
-          <ul>
-            <li>Built the Takeaway pickup service and the product analytics sitting behind it.</li>
-            <li>Set up event tracking and funnels in Amplitude from zero, prioritized with RICE.</li>
-            <li>Turned business needs into specs and kept stakeholders aligned through delivery.</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- ================= WORK / PROJECTS ================= -->
-<section id="work">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">03</span><h2>Selected work</h2><div class="sec-line"></div></div>
-    <div class="grid">
-
-      <div class="proj">
-        <div class="ptag">Octobank · Payments</div>
-        <h3>Cross-border P2P transfers</h3>
-        <p>A remittance platform built to make sending money abroad feel like a local transfer. I signed partner banks across Central Asia, set up the inbound and outbound flows and reworked the netting scheme to bring cost per transaction down.</p>
-        <div class="meta"><span>Payments</span><span>Partnerships</span><span>Netting</span></div>
-      </div>
-
-      <div class="proj">
-        <div class="ptag">Octobank · Investing</div>
-        <h3>Global stock trading</h3>
-        <p>A multi-currency account for trading stocks on global markets. I benchmarked Revolut and Robinhood to find where we could stand out, designed the onboarding and identity check with AML screening built in, and worked the funnel from sign-up to first trade.</p>
-        <div class="meta"><span>Investing</span><span>Onboarding</span><span>Funnels</span></div>
-      </div>
-
-      <div class="proj">
-        <div class="ptag">Octobank · Compliance</div>
-        <h3>AML system upgrade</h3>
-        <p>Reworked the internal AML setup. Plugged in current sanctions databases, tightened the detection logic and sat with the compliance team to review transaction flows for red flags.</p>
-        <div class="meta"><span>AML</span><span>Sanctions</span><span>Risk</span></div>
-      </div>
-
-      <div class="proj">
-        <div class="ptag">EPAM · Life Sciences</div>
-        <h3>NLP on unstructured data</h3>
-        <p>A proof of concept that pulled insights out of messy medical data to help spot rare-disease patients. I set the roadmap for which sources to ingest and worked with data scientists on entity extraction and sentiment models.</p>
-        <div class="meta"><span>AI / NLP</span><span>Healthcare</span><span>Discovery</span></div>
-      </div>
-
-      <div class="proj">
-        <div class="ptag">Choco · Data</div>
-        <h3>Super-app analytics from scratch</h3>
-        <p>Stood up Choco's product analytics in Amplitude from zero. I defined the events, built the conversion funnels and shipped dashboards the team actually used to make calls instead of guessing.</p>
-        <div class="meta"><span>Amplitude</span><span>Analytics</span><span>SQL</span></div>
-      </div>
-
-      <div class="proj">
-        <div class="ptag">Choco · Product</div>
-        <h3>Takeaway pickup service</h3>
-        <p>A B2C service for ordering food from restaurants and picking it up yourself. I owned requirements end to end, prioritized the backlog with RICE and set up the tracking to watch conversion.</p>
-        <div class="meta"><span>0 to 1</span><span>Foodtech</span><span>Delivery</span></div>
-      </div>
-
-    </div>
+<!-- ================= HOBBIES ================= -->
+<section class="off" id="hobbies">
+  <div class="wrap off-grid">
+    <h2>Hobbies</h2>
+    <ul>
+      <li><b>Triathlon</b><p>Swim, bike and run. I track everything on <a href="https://strava.app.link/CddGRoRbM3b" target="_blank" rel="noopener">Strava</a> and train pretty much the way I work, by the numbers.</p></li>
+      <li><b>Coins and old banknotes</b><p>I collect historic coins and vintage banknotes. Probably says something that even my hobby is about money.</p></li>
+      <li><b>Travel</b><p>Always planning the next trip. New places are where most of my better ideas tend to come from.</p></li>
+      <li><b>Formula 1</b><p>I follow every race of the season, mostly for the strategy calls behind the result.</p></li>
+    </ul>
+  </div>
+  <div class="photos" role="list" aria-label="Photos">
+    <figure role="listitem"><img src="assets/img/finish.jpg" alt="Yerzhan crossing a triathlon finish line with arms wide open" width="1100" height="1100" loading="lazy"><figcaption>Triathlon</figcaption></figure>
+    <figure role="listitem"><img src="assets/img/training.jpg" alt="Yerzhan on an indoor bike session in a red cycling jersey" width="1200" height="848" loading="lazy"><figcaption>Triathlon</figcaption></figure>
+    <figure role="listitem"><img src="assets/img/cycling.jpg" alt="Yerzhan in a cycling helmet taking a selfie above a turquoise mountain lake, his road bike behind him" width="900" height="1200" loading="lazy"><figcaption>Cycling</figcaption></figure>
+    <figure role="listitem"><img src="assets/img/snowboarding.jpg" alt="Yerzhan in a helmet and face mask on a snowy mountain slope, showing a peace sign" width="900" height="1200" loading="lazy"><figcaption>Snowboarding</figcaption></figure>
+    <figure role="listitem"><img src="assets/img/evening.jpg" alt="Yerzhan in a double-breasted jacket and tie at a company party" width="900" height="1200" loading="lazy"><figcaption>Corporate</figcaption></figure>
   </div>
 </section>
 
-<!-- ================= LIFE / HOBBIES ================= -->
-<section id="life">
-  <div class="wrap reveal">
-    <div class="sec-head"><span class="sec-num">04</span><h2>Off the clock</h2><div class="sec-line"></div></div>
-    <div class="hobbies">
-
-      <div class="hobby">
-        <div class="icon">🏊 🚴 🏃</div>
-        <h3>Triathlon</h3>
-        <p>Swim, bike and run. I track everything on Strava and train pretty much the way I work, by the numbers.</p>
-      </div>
-
-      <div class="hobby">
-        <div class="icon">🪙</div>
-        <h3>Coins and old banknotes</h3>
-        <p>I collect historic coins and vintage banknotes. Probably says something that even my hobby is about money.</p>
-      </div>
-
-      <div class="hobby">
-        <div class="icon">🌍</div>
-        <h3>Travel</h3>
-        <p>Always planning the next trip. New places are where most of my better ideas tend to come from.</p>
-      </div>
-
-      <div class="hobby">
-        <div class="icon">🏁</div>
-        <h3>Formula 1</h3>
-        <p>I follow every race of the season, mostly for the strategy calls behind the result.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- ================= CONTACT ================= -->
-<section id="contact">
-  <div class="wrap reveal">
-    <div class="contact-card">
-      <h2>Let's talk product.</h2>
-      <p>Open to senior product roles in fintech, banking and data-heavy products. Email is the fastest way to reach me.</p>
-      <div class="socials">
-        <a class="btn btn-primary" href="mailto:yerzhan.mamatov@gmail.com">Email</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/emamatov/" target="_blank">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://t.me/yerzh_an" target="_blank">Telegram</a>
-        <a class="btn btn-ghost" href="https://strava.app.link/CddGRoRbM3b" target="_blank">Strava</a>
-        <a class="btn btn-ghost" href="assets/Yerzhan-Mamatov-CV.pdf" target="_blank">CV (PDF)</a>
+<section class="finish on-dark" id="contact">
+  <div class="checker" aria-hidden="true"></div>
+  <div class="wrap finish-in">
+    <div class="finish-grid">
+      <div>
+        <h2>Let's talk</h2>
+        <p class="lead">About AI products: agents, evals, RAG or getting an AI idea past a bank's risk committee. Always happy to compare notes.</p>
       </div>
+      <ul class="board">
+        <li><a href="mailto:yerzhan.mamatov@gmail.com"><span class="k">Email</span><span class="v">yerzhan.mamatov@gmail.com</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="https://www.linkedin.com/in/emamatov/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">in/emamatov</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="https://t.me/yerzh_an" target="_blank" rel="noopener"><span class="k">Telegram</span><span class="v">@yerzh_an</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="assets/Yerzhan-Mamatov-CV.pdf" target="_blank" rel="noopener"><span class="k">CV</span><span class="v">Download the PDF</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
     </div>
+    <footer>&copy; 2026 Yerzhan Mamatov</footer>
   </div>
 </section>
-
-<footer>
-  <div class="wrap">
-    © <span id="year"></span> Yerzhan Mamatov. Built with plain HTML, hosted on GitHub Pages.
-  </div>
-</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // reveal-on-scroll
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
 
 </body>
 </html>
